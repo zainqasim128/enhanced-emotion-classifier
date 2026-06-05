@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Emotion Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Enhanced Emotion Classification</h1>
+            <p class="subtitle">Multi-label Emotions • Intensity • Sarcasm • Slang • Emoji • Context-Aware</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="text-input">Enter your text:</label>
+                    <textarea 
+                        id="text-input" 
+                        placeholder="Type your text here... (e.g., 'I'm so incredibly happy and excited! 😊❤️')"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="context-input">Context (optional):</label>
+                    <textarea 
+                        id="context-input" 
+                        placeholder="Enter context sentences (one per line)... (e.g., 'I lost my job today.')"
+                        rows="3"
+                    ></textarea>
+                    <small>Context helps detect emotions more accurately. Example: "It's fine" can mean different emotions based on context.</small>
+                </div>
+
+                <button id="predict-btn" class="predict-button">
+                    <span class="btn-text">Analyze Emotions</span>
+                    <span class="btn-loader" style="display: none;">⏳ Analyzing...</span>
+                </button>
+            </div>
+
+            <div id="results-section" class="results-section" style="display: none;">
+                <h2>📊 Analysis Results</h2>
+                
+                <!-- Emotions -->
+                <div class="result-card emotions-card">
+                    <h3>🎭 Detected Emotions</h3>
+                    <div id="emotions-display" class="emotions-list"></div>
+                    <div id="emotion-scores" class="scores-grid"></div>
+                </div>
+
+                <!-- Intensity -->
+                <div class="result-card intensity-card">
+                    <h3>📊 Emotion Intensities</h3>
+                    <div id="intensities-display" class="intensity-bars"></div>
+                </div>
+
+                <!-- Sarcasm -->
+                <div class="result-card sarcasm-card">
+                    <h3 id="sarcasm-title">😐 Sarcasm Detection</h3>
+                    <div id="sarcasm-display" class="sarcasm-info"></div>
+                </div>
+
+                <!-- Emoji -->
+                <div id="emoji-card" class="result-card emoji-card" style="display: none;">
+                    <h3>😀 Emoji Analysis</h3>
+                    <div id="emoji-display" class="emoji-info"></div>
+                </div>
+
+                <!-- Slang -->
+                <div id="slang-card" class="result-card slang-card" style="display: none;">
+                    <h3>💬 Slang Detection</h3>
+                    <div id="slang-display" class="slang-info"></div>
+                </div>
+
+                <!-- Context -->
+                <div id="context-card" class="result-card context-card" style="display: none;">
+                    <h3>🔍 Context-Aware Emotion</h3>
+                    <div id="context-display" class="context-info"></div>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+
+        <footer>
+            <p>Enhanced Emotion Classification System with Novelty Features</p>
+            <p class="features">Multi-label • Intensity • Sarcasm • Slang • Emoji • Context</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
